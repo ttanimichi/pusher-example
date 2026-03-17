@@ -8,10 +8,13 @@
     Pusher.logToConsole = true;
 
     var pusher = new Pusher('84897771b30a6f8c45c8', {
-      cluster: 'ap3'
+      cluster: 'ap3',
+      channelAuthorization: {
+        endpoint: '/pusher/auth'
+      }
     });
 
-    var channel = pusher.subscribe('my-channel');
+    var channel = pusher.subscribe('private-my-channel');
     channel.bind('my-event', function(data) {
       alert(JSON.stringify(data));
     });
@@ -20,7 +23,7 @@
 <body>
   <h1>Pusher Test</h1>
   <p>
-    Try publishing an event to channel <code>my-channel</code>
+    Try publishing an event to channel <code>private-my-channel</code>
     with event name <code>my-event</code>.
   </p>
 </body>
